@@ -42,3 +42,25 @@ Access the application:
 
 ## Author
 Kamran Bashir
+
+
+
+## Project Screenshots
+
+### 1. Building and Deploying
+![Building and Deploying](screenshots/01-building-and-deploying.png)
+
+### 2. About This Project
+![About This Project](screenshots/02-about-this-project.png)
+
+### 3. Tools and Technologies
+![Tools and Technologies](screenshots/03-tools-and-technologies.png)
+
+### 4. Project Architecture
+![Project Architecture](screenshots/04-project-architecture.png)
+
+### 5. What This Project Demonstrates
+![What This Project Demonstrates](screenshots/05-what-this-project-demonstrates.png)
+
+### 6. Learning by Building
+![Learning by Building](screenshots/06-learning-by-building.png)
