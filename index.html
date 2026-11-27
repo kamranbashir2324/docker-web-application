@@ -1,0 +1,645 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Professional Docker and DevOps containerization project deployed on AWS EC2.">
+<title>Docker | DevOps Engineering Project</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --bg: #080d1a;
+    --surface: #101a2e;
+    --surface-light: #14223b;
+    --blue: #2496ed;
+    --cyan: #35d5f2;
+    --text: #f1f5f9;
+    --muted: #9aaac0;
+    --border: rgba(148,163,184,.15);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.container {
+    width: min(1120px, 90%);
+    margin: auto;
+}
+
+nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(8,13,26,.92);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+}
+
+.nav-content {
+    min-height: 76px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.logo {
+    font-size: 21px;
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+
+.logo span {
+    color: var(--cyan);
+}
+
+.nav-links {
+    display: flex;
+    gap: 27px;
+    list-style: none;
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.nav-links a:hover {
+    color: var(--cyan);
+}
+
+.hero {
+    min-height: 590px;
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    background:
+      radial-gradient(ellipse at 80% 40%, rgba(36,150,237,.16), transparent 45%),
+      radial-gradient(ellipse at 15% 90%, rgba(53,213,242,.08), transparent 40%);
+}
+
+.hero-content {
+    max-width: 760px;
+    padding: 100px 0;
+}
+
+.eyebrow {
+    display: inline-block;
+    color: var(--cyan);
+    border: 1px solid rgba(53,213,242,.25);
+    background: rgba(53,213,242,.07);
+    padding: 7px 14px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 25px;
+}
+
+.hero h1 {
+    font-size: clamp(40px, 7vw, 70px);
+    line-height: 1.12;
+    letter-spacing: -3px;
+    margin-bottom: 24px;
+}
+
+.hero h1 span {
+    background: linear-gradient(90deg, var(--blue), var(--cyan));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.hero p {
+    max-width: 640px;
+    color: var(--muted);
+    font-size: 17px;
+    margin-bottom: 32px;
+}
+
+.buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+.btn {
+    padding: 13px 22px;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: 700;
+    transition: .25s;
+}
+
+.btn-primary {
+    background: linear-gradient(90deg, var(--blue), #0878ce);
+    color: white;
+}
+
+.btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(36,150,237,.3);
+}
+
+.btn-outline {
+    border: 1px solid var(--border);
+    color: var(--text);
+}
+
+.btn-outline:hover {
+    border-color: var(--cyan);
+    color: var(--cyan);
+}
+
+section {
+    padding: 85px 0;
+}
+
+.section-label {
+    color: var(--cyan);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.section-title {
+    font-size: clamp(27px, 4vw, 38px);
+    letter-spacing: -1px;
+    margin-bottom: 15px;
+}
+
+.section-desc {
+    color: var(--muted);
+    max-width: 680px;
+    margin-bottom: 35px;
+}
+
+.about-grid {
+    display: grid;
+    grid-template-columns: 1.2fr .8fr;
+    gap: 25px;
+}
+
+.panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    padding: 30px;
+}
+
+.panel h3 {
+    margin-bottom: 15px;
+    font-size: 19px;
+}
+
+.panel p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.project-list {
+    margin-top: 18px;
+    list-style: none;
+}
+
+.project-list li {
+    color: var(--muted);
+    font-size: 13px;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.project-list li::before {
+    content: "✓";
+    color: var(--cyan);
+    margin-right: 10px;
+    font-weight: bold;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.stat {
+    padding: 17px;
+    border-radius: 9px;
+    background: var(--surface-light);
+}
+
+.stat strong {
+    display: block;
+    color: var(--cyan);
+    font-size: 20px;
+}
+
+.stat small {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.tech-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 17px;
+}
+
+.tech-card {
+    padding: 24px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--surface);
+    transition: .25s;
+}
+
+.tech-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--blue);
+}
+
+.tech-icon {
+    font-size: 29px;
+    margin-bottom: 12px;
+}
+
+.tech-card h3 {
+    font-size: 16px;
+    margin-bottom: 7px;
+}
+
+.tech-card p {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.architecture {
+    background: #0c1425;
+}
+
+.flow {
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 15px;
+}
+
+.flow-card {
+    text-align: center;
+    padding: 24px 14px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    border-radius: 12px;
+}
+
+.flow-card .number {
+    width: 38px;
+    height: 38px;
+    display: grid;
+    place-items: center;
+    margin: 0 auto 13px;
+    border-radius: 50%;
+    background: rgba(36,150,237,.15);
+    color: var(--cyan);
+    font-weight: 800;
+}
+
+.flow-card h3 {
+    font-size: 14px;
+    margin-bottom: 7px;
+}
+
+.flow-card p {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 16px;
+}
+
+.feature {
+    display: flex;
+    gap: 15px;
+    background: var(--surface);
+    padding: 22px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+}
+
+.feature-icon {
+    color: var(--cyan);
+    font-size: 23px;
+}
+
+.feature h3 {
+    font-size: 15px;
+    margin-bottom: 5px;
+}
+
+.feature p {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.cta {
+    text-align: center;
+    padding: 65px 25px;
+    background: linear-gradient(130deg, #102849, #101a2e);
+    border: 1px solid rgba(53,213,242,.2);
+    border-radius: 16px;
+}
+
+.cta h2 {
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+.cta p {
+    color: var(--muted);
+    margin-bottom: 25px;
+}
+
+footer {
+    border-top: 1px solid var(--border);
+    padding: 28px 0;
+    text-align: center;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+footer span {
+    color: var(--cyan);
+}
+
+@media(max-width: 750px) {
+    .nav-links { gap: 12px; font-size: 11px; }
+    .about-grid { grid-template-columns: 1fr; }
+    .tech-grid { grid-template-columns: repeat(2,1fr); }
+    .flow { grid-template-columns: repeat(2,1fr); }
+}
+
+@media(max-width: 480px) {
+    .nav-content { flex-direction: column; padding: 15px 0; }
+    .nav-links { flex-wrap: wrap; justify-content: center; }
+    .hero h1 { letter-spacing: -1.5px; }
+    .tech-grid, .features-grid { grid-template-columns: 1fr; }
+    .flow { grid-template-columns: 1fr; }
+    section { padding: 60px 0; }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+<div class="container nav-content">
+    <a class="logo" href="#">DEV<span>OPS.</span></a>
+    <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#technology">Technologies</a></li>
+        <li><a href="#architecture">Architecture</a></li>
+        <li><a href="#features">Features</a></li>
+    </ul>
+</div>
+</nav>
+
+<header class="hero">
+<div class="container hero-content">
+    <div class="eyebrow">AWS CLOUD • DOCKER • DEVOPS</div>
+    <h1>Building & Deploying<br>
+        <span>Containerized Applications</span>
+    </h1>
+    <p>
+        A practical DevOps engineering project demonstrating
+        Docker containerization, Linux administration and
+        web application deployment on AWS EC2.
+    </p>
+    <div class="buttons">
+        <a href="#about" class="btn btn-primary">Explore Project →</a>
+        <a href="#technology" class="btn btn-outline">Technology Stack</a>
+    </div>
+</div>
+</header>
+
+<main>
+
+<section id="about">
+<div class="container">
+    <div class="section-label">01 / Project Overview</div>
+    <h2 class="section-title">About This Project</h2>
+    <p class="section-desc">
+        Learning practical containerization and cloud deployment
+        through a real-world web application project.
+    </p>
+
+    <div class="about-grid">
+        <div class="panel">
+            <h3>Project Objective</h3>
+            <p>
+                The objective of this project is to package a static
+                web application into a Docker image and run it inside
+                an isolated container on an AWS EC2 Ubuntu server.
+                This demonstrates a practical container-based
+                deployment workflow.
+            </p>
+            <ul class="project-list">
+                <li>Prepare an Ubuntu cloud environment</li>
+                <li>Install and configure Docker Engine</li>
+                <li>Create a custom Docker image</li>
+                <li>Run a web application in a container</li>
+                <li>Verify application availability</li>
+            </ul>
+        </div>
+
+        <div class="panel">
+            <h3>Project Information</h3>
+            <p>Hands-on cloud and containerization practice.</p>
+            <div class="stats">
+                <div class="stat">
+                    <strong>AWS</strong>
+                    <small>Cloud Platform</small>
+                </div>
+                <div class="stat">
+                    <strong>Docker</strong>
+                    <small>Container Engine</small>
+                </div>
+                <div class="stat">
+                    <strong>Linux</strong>
+                    <small>Operating System</small>
+                </div>
+                <div class="stat">
+                    <strong>Web</strong>
+                    <small>Application Type</small>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</section>
+
+<section id="technology">
+<div class="container">
+    <div class="section-label">02 / Technology Stack</div>
+    <h2 class="section-title">Tools & Technologies</h2>
+    <p class="section-desc">
+        Technologies used to build, containerize and deploy
+        the application.
+    </p>
+
+    <div class="tech-grid">
+        <div class="tech-card">
+            <div class="tech-icon">🐳</div>
+            <h3>Docker</h3>
+            <p>Containerization and application packaging.</p>
+        </div>
+        <div class="tech-card">
+            <div class="tech-icon">☁️</div>
+            <h3>AWS EC2</h3>
+            <p>Cloud-based virtual server infrastructure.</p>
+        </div>
+        <div class="tech-card">
+            <div class="tech-icon">🐧</div>
+            <h3>Ubuntu Linux</h3>
+            <p>Server administration and command-line operations.</p>
+        </div>
+        <div class="tech-card">
+            <div class="tech-icon">🌐</div>
+            <h3>Nginx</h3>
+            <p>Lightweight web server for serving the application.</p>
+        </div>
+        <div class="tech-card">
+            <div class="tech-icon">💻</div>
+            <h3>HTML & CSS</h3>
+            <p>Responsive frontend website development.</p>
+        </div>
+        <div class="tech-card">
+            <div class="tech-icon">🔧</div>
+            <h3>Git & GitHub</h3>
+            <p>Source code management and project documentation.</p>
+        </div>
+    </div>
+</div>
+</section>
+
+<section class="architecture" id="architecture">
+<div class="container">
+    <div class="section-label">03 / Deployment Workflow</div>
+    <h2 class="section-title">Project Architecture</h2>
+    <p class="section-desc">
+        A simplified view of the application's containerized
+        deployment workflow.
+    </p>
+
+    <div class="flow">
+        <div class="flow-card">
+            <div class="number">01</div>
+            <h3>Source Code</h3>
+            <p>HTML and CSS application files.</p>
+        </div>
+        <div class="flow-card">
+            <div class="number">02</div>
+            <h3>Docker Image</h3>
+            <p>Package application with a Dockerfile.</p>
+        </div>
+        <div class="flow-card">
+            <div class="number">03</div>
+            <h3>Docker Container</h3>
+            <p>Run the packaged application.</p>
+        </div>
+        <div class="flow-card">
+            <div class="number">04</div>
+            <h3>AWS EC2</h3>
+            <p>Host the running container in the cloud.</p>
+        </div>
+    </div>
+</div>
+</section>
+
+<section id="features">
+<div class="container">
+    <div class="section-label">04 / Key Capabilities</div>
+    <h2 class="section-title">What This Project Demonstrates</h2>
+    <p class="section-desc">
+        Practical concepts and skills demonstrated through
+        the implementation.
+    </p>
+
+    <div class="features-grid">
+        <div class="feature">
+            <div class="feature-icon">✓</div>
+            <div>
+                <h3>Containerization</h3>
+                <p>Packaging an application into a portable Docker image.</p>
+            </div>
+        </div>
+        <div class="feature">
+            <div class="feature-icon">✓</div>
+            <div>
+                <h3>Cloud Deployment</h3>
+                <p>Running an application on AWS EC2 infrastructure.</p>
+            </div>
+        </div>
+        <div class="feature">
+            <div class="feature-icon">✓</div>
+            <div>
+                <h3>Linux Administration</h3>
+                <p>Managing packages, services and server operations.</p>
+            </div>
+        </div>
+        <div class="feature">
+            <div class="feature-icon">✓</div>
+            <div>
+                <h3>Deployment Verification</h3>
+                <p>Testing the application and checking container status.</p>
+            </div>
+        </div>
+    </div>
+</div>
+</section>
+
+<section>
+<div class="container">
+    <div class="cta">
+        <h2>Learning by Building.</h2>
+        <p>
+            Developing practical skills in Docker, AWS and
+            modern DevOps engineering.
+        </p>
+        <a href="#about" class="btn btn-primary">Explore My Project ↑</a>
+    </div>
+</div>
+</section>
+
+</main>
+
+<footer>
+<div class="container">
+    <p>Docker & DevOps Engineering Project</p>
+    <p>Built with <span>HTML, CSS & Docker</span> | AWS EC2</p>
+</div>
+</footer>
+
+</body>
+</html>
+
